@@ -1,0 +1,6 @@
+var searchData=
+[
+  ['webview_0',['1. Frontend Layer (WebView)',['../md__a_r_c_h_i_t_e_c_t_u_r_e.html#autotoc_md6',1,'']]],
+  ['what_20s_20changed_1',['What s Changed',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md175',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md180',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md220',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md226',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md241',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md251',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md273',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md281',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md300',1,'What's Changed'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md322',1,'What's Changed']]],
+  ['win32_20x64_20msvc_2',['`@tauri-apps/cli-win32-x64-msvc`',['../C:/Projects/goose-publisher-tauri/node_modules/@tauri-apps/cli-win32-x64-msvc/README.md#autotoc_md62',1,'']]]
+];

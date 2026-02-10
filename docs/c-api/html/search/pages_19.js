@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['rc_200_0',['rc 0',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md472',1,'[1.0.0-rc.0]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md256',1,'[2.0.0-rc.0]']]],
+  ['rc_201_1',['rc 1',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md471',1,'[1.0.0-rc.1]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md253',1,'[2.0.0-rc.1]']]],
+  ['rc_2010_2',['rc 10',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md463',1,'[1.0.0-rc.10]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md210',1,'[2.0.0-rc.10]']]],
+  ['rc_2011_3',['rc 11',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md462',1,'[1.0.0-rc.11]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md206',1,'[2.0.0-rc.11]']]],
+  ['rc_2012_4',['rc 12',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md461',1,'[1.0.0-rc.12]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md204',1,'[2.0.0-rc.12]']]],
+  ['rc_2013_5',['rc 13',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md460',1,'[1.0.0-rc.13]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md201',1,'[2.0.0-rc.13]']]],
+  ['rc_2014_6',['rc 14',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md459',1,'[1.0.0-rc.14]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md198',1,'[2.0.0-rc.14]']]],
+  ['rc_2015_7',['rc 15',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md458',1,'[1.0.0-rc.15]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md194',1,'[2.0.0-rc.15]']]],
+  ['rc_2016_8',['rc 16',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md457',1,'[1.0.0-rc.16]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md191',1,'[2.0.0-rc.16]']]],
+  ['rc_2017_9',['[2.0.0-rc.17]',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md186',1,'']]],
+  ['rc_2018_10',['[2.0.0-rc.18]',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md182',1,'']]],
+  ['rc_202_11',['rc 2',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md470',1,'[1.0.0-rc.2]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md247',1,'[2.0.0-rc.2]']]],
+  ['rc_203_12',['rc 3',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md469',1,'[1.0.0-rc.3]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md243',1,'[2.0.0-rc.3]']]],
+  ['rc_204_13',['rc 4',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md468',1,'[1.0.0-rc.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md237',1,'[2.0.0-rc.4]']]],
+  ['rc_205_14',['rc 5',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md467',1,'[1.0.0-rc.5]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md233',1,'[2.0.0-rc.5]']]],
+  ['rc_206_15',['rc 6',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md466',1,'[1.0.0-rc.6]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md229',1,'[2.0.0-rc.6]']]],
+  ['rc_207_16',['[2.0.0-rc.7]',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md223',1,'']]],
+  ['rc_208_17',['rc 8',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md465',1,'[1.0.0-rc.8]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md216',1,'[2.0.0-rc.8]']]],
+  ['rc_209_18',['rc 9',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md464',1,'[1.0.0-rc.9]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md213',1,'[2.0.0-rc.9]']]],
+  ['recommended_20ide_20setup_19',['Recommended IDE Setup',['../md__r_e_a_d_m_e.html#autotoc_md480',1,'']]],
+  ['reference_20',['IEC 61850 Timing Reference',['../native_2pcap__sendqueue_8c.html#autotoc_md56',1,'']]],
+  ['replay_20mode_20default_21',['1. REPLAY MODE (Default)',['../native_2pcap__sendqueue_8c.html#autotoc_md52',1,'']]],
+  ['representation_22',['Flat Tree Representation',['../struct_mms_data_ref.html#autotoc_md49',1,'']]],
+  ['requirements_23',['Build Requirements',['../md__a_r_c_h_i_t_e_c_t_u_r_e.html#autotoc_md16',1,'']]],
+  ['rust_20tauri_24',['2. Backend Layer (Rust/Tauri)',['../md__a_r_c_h_i_t_e_c_t_u_r_e.html#autotoc_md7',1,'']]]
+];

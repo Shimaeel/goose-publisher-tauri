@@ -1,0 +1,375 @@
+/* =====================
+   Global Reset
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* =====================
+   Page Background
+===================== */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(34, 197, 94, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
+    radial-gradient(600px 600px at 50% 120%, rgba(168, 85, 247, 0.12), transparent 60%),
+    #0b1220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5e7eb;
+  padding: 24px;
+}
+
+/* =====================
+   App Container
+===================== */
+.app-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* =====================
+   Card
+===================== */
+.app-card {
+  width: min(980px, 100%);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.92));
+  border-radius: 20px;
+  padding: 28px;
+  text-align: left;
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(148, 163, 184, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+}
+
+/* =====================
+   Title & Subtitle
+===================== */
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #e2e8f0, #a5b4fc, #7dd3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #9aa7bd;
+  margin-bottom: 18px;
+  max-width: 520px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.7), rgba(2, 6, 23, 0.6));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.4);
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9fb2d3;
+  margin-bottom: 12px;
+}
+
+/* =====================
+   Buttons
+===================== */
+.btn {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Secondary Button */
+.btn.secondary {
+  background: linear-gradient(180deg, #0f172a, #0b1220);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.btn.secondary:hover {
+  background: linear-gradient(180deg, #111c33, #111827);
+  transform: translateY(-1px);
+}
+
+/* Primary Button */
+.btn.primary {
+  background: linear-gradient(135deg, #22c55e, #0ea5e9, #a855f7);
+  color: #04190f;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.25);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(14, 165, 233, 0.35);
+}
+
+/* =====================
+   Status Text
+===================== */
+.inline-status {
+  margin-top: 8px;
+  font-size: 12px;
+  min-height: 14px;
+  color: #94a3b8;
+}
+
+.inline-status.success {
+  color: #34d399;
+}
+
+.inline-status.error {
+  color: #f87171;
+}
+
+/* =====================
+   Timestamp Mode (Old / Current)
+===================== */
+.timestamp-mode {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+  accent-color: #22c55e;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* =====================
+   Input Rows (Replay / Delay)
+===================== */
+.input-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.toggle-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toggle-label {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.toggle-control {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.toggle-control input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-track {
+  width: 100%;
+  height: 100%;
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: #e2e8f0;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.toggle-control input:checked + .toggle-track {
+  background: linear-gradient(135deg, #22c55e, #38bdf8);
+  border-color: rgba(34, 197, 94, 0.6);
+}
+
+.toggle-control input:checked + .toggle-track::after {
+  transform: translateX(20px);
+  background: #f8fafc;
+}
+
+.input-row label {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.input-row input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 23, 0.65);
+  color: #e5e7eb;
+  font-size: 13px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-row input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+/* =====================
+   Send Button spacing
+===================== */
+#send-btn {
+  margin-top: 12px;
+}
+
+/* =====================
+   Section Headers
+===================== */
+.section-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-align: left;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.3);
+}
+
+/* =====================
+   Data Change Rows
+===================== */
+.data-change-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.data-change-row select,
+.data-change-row input {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(2, 6, 23, 0.65);
+  color: #e5e7eb;
+  font-size: 12px;
+}
+
+.timestamp-mode label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.timestamp-mode input[type="radio"] {
+  accent-color: #60a5fa;
+}
+
+.data-change-row select {
+  flex: 1;
+}
+
+.data-change-row .dc-remove {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.data-change-row .dc-remove:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+.footer-actions {
+  margin-top: 18px;
+}
+
+@media (max-width: 860px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

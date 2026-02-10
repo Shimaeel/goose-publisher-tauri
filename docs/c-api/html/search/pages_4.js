@@ -1,0 +1,6 @@
+var searchData=
+[
+  ['4_0',['4',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md468',1,'[1.0.0-rc.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md452',1,'[1.0.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md425',1,'[1.5.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md399',1,'[2.0.0-alpha.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md330',1,'[2.0.0-beta.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md237',1,'[2.0.0-rc.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md167',1,'[2.0.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md144',1,'[2.2.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md85',1,'[2.8.4]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md70',1,'[2.9.4]']]],
+  ['4_200_1',['4 0',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md439',1,'[1.4.0]'],['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md126',1,'[2.4.0]']]],
+  ['4_201_2',['[2.4.1]',['../md_node__modules_2_0dtauri-apps_2cli_2_c_h_a_n_g_e_l_o_g.html#autotoc_md122',1,'']]]
+];

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GOOSE Publisher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-container">
+    <div class="app-card">
+
+      <div class="header">
+        <h2 class="title">GOOSE Publisher</h2>
+        <p class="subtitle">
+          Select a PCAP file and replay GOOSE packets on the network
+        </p>
+      </div>
+
+      <div class="layout-grid">
+        <div class="panel">
+          <div class="panel-title">PCAP Source</div>
+          <!-- Browse PCAP -->
+          <button id="browse-btn" class="btn secondary">
+            Browse PCAP
+          </button>
+          <p id="file-status" class="inline-status"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Transmission Mode</div>
+          <div class="timestamp-mode">
+            <label>
+              <input type="radio" name="mode" value="replay" checked />
+              PCAP Replay
+            </label>
+            <label>
+              <input type="radio" name="mode" value="publish" />
+              GOOSE Publish (T, 2T, 4T...)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- PCAP Replay Options -->
+      <div id="replay-options" class="panel">
+        <div class="panel-title">Replay Options</div>
+        
+        <!-- Timestamp mode -->
+        <div class="timestamp-mode">
+          <label>
+            <input type="radio" name="timestamp" value="current" checked />
+            Current time
+          </label>
+          <label>
+            <input type="radio" name="timestamp" value="old" />
+            Original time
+          </label>
+        </div>
+
+        <!-- Replay count -->
+        <div class="input-row">
+          <label for="replay-count">Replay Count</label>
+          <input type="number" id="replay-count" min="1" value="1" />
+        </div>
+
+        <!-- Delay between replays -->
+        <div class="input-row">
+          <label for="replay-delay">Delay Between Replays (seconds)</label>
+          <input type="number" id="replay-delay" min="0" step="0.1" value="0" />
+        </div>
+      </div>
+
+      <!-- GOOSE Publish Options (IEC 61850 retransmission) -->
+      <div id="publish-options" class="panel" style="display: none;">
+        <div class="panel-title">GOOSE Publish Options</div>
+        
+        <div class="input-row">
+          <label for="retrans-time">T - Initial Retransmission (ms)</label>
+          <input type="number" id="retrans-time" min="1" value="4" />
+        </div>
+
+        <div class="input-row">
+          <label for="max-retrans">R - Max Repetitions</label>
+          <input type="number" id="max-retrans" min="1" value="5" />
+        </div>
+
+        <div class="input-row">
+          <label for="max-interval">Max Interval (ms)</label>
+          <input type="number" id="max-interval" min="1" value="1000" />
+        </div>
+
+        <div class="input-row">
+          <label for="state-changes">Number of State Changes</label>
+          <input type="number" id="state-changes" min="1" value="1" />
+        </div>
+
+        <div class="input-row">
+          <label for="state-delay">Delay Between State Changes (s)</label>
+          <input type="number" id="state-delay" min="0" step="0.1" value="2" />
+        </div>
+
+        <div class="section-header">GOOSE Message Structure</div>
+
+        <div class="input-row toggle-row">
+          <label class="toggle-label" for="use-custom-structure">Use Custom GOOSE Structure</label>
+          <label class="toggle-control">
+            <input type="checkbox" id="use-custom-structure" checked />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <div id="custom-structure-options">
+          <div class="input-row">
+            <label for="gocb-ref">gocbRef</label>
+            <input type="text" id="gocb-ref" placeholder="IED1/LLN0$GO$gcb1" />
+          </div>
+
+          <div class="input-row">
+            <label for="dat-set">datSet</label>
+            <input type="text" id="dat-set" placeholder="IED1/LLN0$GO$DS1" />
+          </div>
+
+          <div class="input-row">
+            <label for="go-id">goID (optional)</label>
+            <input type="text" id="go-id" placeholder="GOOSE-PUB" />
+          </div>
+
+          <div class="input-row">
+            <label for="conf-rev">confRev</label>
+            <input type="number" id="conf-rev" min="1" value="1" />
+          </div>
+
+          <div class="input-row">
+            <label for="ttl-ms">timeAllowedToLive (ms)</label>
+            <input type="number" id="ttl-ms" min="1" value="1000" />
+          </div>
+
+          <div class="input-row toggle-row">
+            <label class="toggle-label" for="test-flag">test</label>
+            <label class="toggle-control">
+              <input type="checkbox" id="test-flag" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div class="input-row toggle-row">
+            <label class="toggle-label" for="ndscom-flag">ndsCom</label>
+            <label class="toggle-control">
+              <input type="checkbox" id="ndscom-flag" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div class="section-header">Dataset Entries (AllData)</div>
+
+          <div id="dataset-entries-container">
+            <!-- Dynamic dataset entry rows will be added here -->
+          </div>
+
+          <button type="button" id="add-dataset-entry" class="btn secondary" style="margin-top: 10px; padding: 8px;">
+            + Add Dataset Entry
+          </button>
+        </div>
+
+        <!-- Data Changes Section -->
+        <div class="section-header">Data Changes (per state)</div>
+        
+        <div id="data-changes-container">
+          <!-- Dynamic data change rows will be added here -->
+        </div>
+        
+        <button type="button" id="add-data-change" class="btn secondary" style="margin-top: 10px; padding: 8px;">
+          + Add Data Change
+        </button>
+
+        <!-- Scheduled Changes Section -->
+        <div class="section-header">Scheduled Changes (t1, t2, t3...)</div>
+
+        <div id="schedule-changes-container">
+          <!-- Dynamic schedule change rows will be added here -->
+        </div>
+
+        <button type="button" id="add-schedule-change" class="btn secondary" style="margin-top: 10px; padding: 8px;">
+          + Add Scheduled Change
+        </button>
+      </div>
+
+      <!-- Send -->
+      <div class="footer-actions">
+        <button id="send-btn" class="btn primary">
+          Send GOOSE
+        </button>
+        <p id="send-status" class="inline-status"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /**
+     * @fileoverview GOOSE Publisher Tauri Application - Main UI Controller
+     * 
+     * @description
+     * Primary user interface controller for the GOOSE Publisher application.
+     * Provides comprehensive GOOSE packet transmission with two operational modes.
+     * 
+     * ## Modes of Operation
+     * 
+     * ### 1. PCAP Replay Mode
+     * Replays captured GOOSE packets from a PCAP file with configurable timing.
+     * - Supports original or current timestamps
+     * - Multiple iterations with delay
+     * - Preserves inter-packet timing from capture
+     * 
+     * ### 2. GOOSE Publish Mode (IEC 61850 Compliant)
+     * Generates GOOSE messages with proper retransmission timing per IEC 61850-8-1.
+     * - Exponential backoff: T → 2T → 4T → ... → maxInterval
+     * - State number (stNum) management
+     * - Sequence number (sqNum) management
+     * - Data modification support (SPS, DPS, MV, Quality)
+     * 
+     * ## Architecture
+     * ```
+     * ┌─────────────────┐     ┌──────────────┐     ┌───────────────────┐
+     * │   index.html    │────▶│  Rust/Tauri  │────▶│ pcap_sendqueue.exe│
+     * │   (Frontend)    │     │  (Backend)   │     │    (Native C)     │
+     * └─────────────────┘     └──────────────┘     └───────────────────┘
+     *         │                      │                      │
+     *     User Input            IPC Bridge             Npcap/WinPcap
+     *                                                       │
+     *                                               Network Interface
+     * ```
+     * 
+     * ## IEC 61850 GOOSE Timing Reference
+     * ```
+     * State Change Event
+     *      │
+     *      ├──▶ GOOSE (stNum++, sqNum=0)     @ t=0
+     *      ├──▶ GOOSE (sqNum=1)              @ t=T
+     *      ├──▶ GOOSE (sqNum=2)              @ t=T+2T
+     *      ├──▶ GOOSE (sqNum=3)              @ t=T+2T+4T
+     *      └──▶ GOOSE (sqNum=n)              @ t=maxInterval (steady state)
+     * ```
+     * 
+     * @author GOOSE Publisher Team
+     * @version 2.0.0
+     * @license MIT
+     * @see {@link https://webstore.iec.ch/publication/6407} IEC 61850-8-1 Standard
+     */
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // GLOBAL STATE VARIABLES
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * Absolute path of the currently selected PCAP file.
+     * 
+     * @description
+     * Set by the `browse()` function after successful file selection.
+     * Required before any transmission can occur. The path is passed to
+     * the Rust backend which reads the PCAP and extracts GOOSE packets.
+     * 
+     * @type {string|null}
+     * @default null
+     * 
+     * @example
+     * // After file selection via browse()
+     * pcapPath = "C:\\Projects\\goose-publisher-tauri\\pcap\\GOOSE1.pcap"
+     * 
+     * @example
+     * // Check before sending
+     * if (!pcapPath) {
+     *   showError("Please select a PCAP first");
+     *   return;
+     * }
+     */
+    let pcapPath = null;
+
+    /**
+     * Auto-incrementing counter for unique data change row IDs.
+     * 
+     * @description
+     * Each time a user clicks "+ Add Data Change", this counter increments
+     * to ensure unique DOM element IDs. Used for creating and removing
+     * data change configuration rows dynamically.
+     * 
+     * @type {number}
+     * @default 0
+     * 
+     * @example
+     * // When adding a new row:
+     * dataChangeCount++;  // Now 1
+     * row.id = `data-change-${dataChangeCount}`;  // "data-change-1"
+     */
+    let dataChangeCount = 0;
+
+    /**
+     * Auto-incrementing counter for unique dataset entry row IDs.
+     * @type {number}
+     */
+    let datasetEntryCount = 0;
+
+    /**
+     * WebSocket client for backend communication.
+     */
+    const WS_URL = "ws://127.0.0.1:9010";
+    let ws;
+    let wsReadyResolve;
+    let wsReadyReject;
+    let wsReady = new Promise((resolve, reject) => {
+      wsReadyResolve = resolve;
+      wsReadyReject = reject;
+    });
+    let wsRequestId = 0;
+    const wsPending = new Map();
+
+    function connectWebSocket() {
+      ws = new WebSocket(WS_URL);
+
+      ws.onopen = () => {
+        wsReadyResolve();
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          const pending = wsPending.get(msg.id);
+          if (pending) {
+            wsPending.delete(msg.id);
+            if (msg.ok) {
+              pending.resolve(msg.result);
+            } else {
+              pending.reject(msg.error || "Unknown error");
+            }
+          }
+        } catch (e) {
+          // Ignore malformed messages
+        }
+      };
+
+      ws.onerror = () => {
+        wsReadyReject("WebSocket connection failed");
+      };
+    }
+
+    function wsRequest(action, payload) {
+      return wsReady.then(() => {
+        return new Promise((resolve, reject) => {
+          const id = `req-${++wsRequestId}`;
+          wsPending.set(id, { resolve, reject });
+          ws.send(JSON.stringify({ id, action, payload }));
+        });
+      });
+    }
+
+    connectWebSocket();
+
+    /**
+     * Auto-incrementing counter for schedule change rows.
+     * @type {number}
+     */
+    let scheduleChangeCount = 0;
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DOM ELEMENT REFERENCES
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * "Browse" button for PCAP file selection.
+     * @description Triggers native file picker dialog when clicked.
+     * @type {HTMLButtonElement}
+     * @see browse
+     */
+    const browseBtn = document.getElementById("browse-btn");
+
+    /**
+     * "Send GOOSE" button to initiate packet transmission.
+     * @description Starts replay or publish based on selected mode.
+     * @type {HTMLButtonElement}
+     * @see send
+     */
+    const sendBtn = document.getElementById("send-btn");
+
+    /**
+     * Status text element for file selection feedback.
+     * @description Shows selected filename or error messages.
+     * @type {HTMLParagraphElement}
+     */
+    const fileStatus = document.getElementById("file-status");
+
+    /**
+     * Status text element for send operation feedback.
+     * @description Shows "Sending...", success message, or errors.
+     * @type {HTMLParagraphElement}
+     */
+    const sendStatus = document.getElementById("send-status");
+
+    /**
+     * Container div for PCAP Replay mode options.
+     * @description Hidden when Publish mode is active.
+     * @type {HTMLDivElement}
+     */
+    const replayOptions = document.getElementById("replay-options");
+
+    /**
+     * Container div for GOOSE Publish mode options.
+     * @description Hidden when Replay mode is active.
+     * @type {HTMLDivElement}
+     */
+    const publishOptions = document.getElementById("publish-options");
+
+    /**
+     * Container for dynamically added data change rows.
+     * @description Child rows are added/removed by user interaction.
+     * @type {HTMLDivElement}
+     */
+    const dataChangesContainer = document.getElementById("data-changes-container");
+
+    /**
+     * Toggle for enabling custom GOOSE structure.
+     * @type {HTMLInputElement}
+     */
+    const useCustomStructure = document.getElementById("use-custom-structure");
+
+    /**
+     * Container for custom structure options.
+     * @type {HTMLDivElement}
+     */
+    const customStructureOptions = document.getElementById("custom-structure-options");
+
+    /**
+     * Dataset entries container.
+     * @type {HTMLDivElement}
+     */
+    const datasetEntriesContainer = document.getElementById("dataset-entries-container");
+
+    /**
+     * Scheduled changes container.
+     * @type {HTMLDivElement}
+     */
+    const scheduleChangesContainer = document.getElementById("schedule-changes-container");
+
+    /**
+     * Button to add a scheduled change row.
+     * @type {HTMLButtonElement}
+     */
+    const addScheduleChangeBtn = document.getElementById("add-schedule-change");
+
+    /**
+     * Button to add a dataset entry row.
+     * @type {HTMLButtonElement}
+     */
+    const addDatasetEntryBtn = document.getElementById("add-dataset-entry");
+
+    /**
+     * Button to add a new data change configuration row.
+     * @description Each click adds one row to dataChangesContainer.
+     * @type {HTMLButtonElement}
+     */
+    const addDataChangeBtn = document.getElementById("add-data-change");
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // EVENT LISTENERS
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * Mode toggle event handler - switches between Replay and Publish UI panels.
+     * 
+     * @description
+     * Listens on all radio buttons with `name="mode"`. When the user switches
+     * between "PCAP Replay" and "GOOSE Publish" modes, this handler shows/hides
+     * the appropriate configuration panel.
+     * 
+     * @listens change
+     * 
+     * @example
+     * // HTML structure:
+     * // <input type="radio" name="mode" value="replay" checked> PCAP Replay
+     * // <input type="radio" name="mode" value="publish"> GOOSE Publish
+     * 
+     * // When user clicks "GOOSE Publish":
+     * // - replayOptions is hidden (display: none)
+     * // - publishOptions is shown (display: block)
+     */
+    document.querySelectorAll('input[name="mode"]').forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        if (e.target.value === "replay") {
+          replayOptions.style.display = "block";
+          publishOptions.style.display = "none";
+        } else {
+          replayOptions.style.display = "none";
+          publishOptions.style.display = "block";
+        }
+      });
+    });
+
+    // Custom structure toggle
+    useCustomStructure.addEventListener("change", () => {
+      customStructureOptions.style.display = useCustomStructure.checked ? "block" : "none";
+    });
+
+    /**
+     * Adds a new data change configuration row to the UI.
+     * 
+     * @description
+     * Creates a row with controls for configuring one GOOSE data modification:
+     * - Type selector (SPS, DPS, MV-Int, MV-Float, Quality)
+     * - MMS index input (position in AllData structure)
+     * - Value input (type-specific format)
+     * - Remove button
+     * 
+     * ## Data Types Reference
+     * | Type | Description | Value Format | Example |
+     * |------|-------------|--------------|---------|
+     * | SPS | Single Point Status | 0 or 1 | 1 (ON) |
+     * | DPS | Double Point Status | 0-3 (binary: 00,01,10,11) | 2 (ON) |
+     * | MV-Int | Measured Value Integer | Any integer | 1234 |
+     * | MV-Float | Measured Value Float | Decimal number | 123.456 |
+     * | Quality | IEC 61850 Quality | 13-bit hex/dec | 0x0000 |
+     * 
+     * @listens click
+     * 
+     * @example
+     * // User clicks "+ Add Data Change" button
+     * // A new row appears with:
+     * // [SPS (0/1) ▼] [0] [____] [✕]
+     * //   (type)     (idx) (val) (remove)
+     */
+    addDataChangeBtn.addEventListener("click", () => {
+      dataChangeCount++;
+      const row = document.createElement("div");
+      row.className = "data-change-row";
+      row.id = `data-change-${dataChangeCount}`;
+      row.innerHTML = `
+        <select class="dc-type">
+          <option value="sps">SPS (0/1)</option>
+          <option value="dps">DPS (00-11)</option>
+          <option value="mv-int">MV Int</option>
+          <option value="mv-float">MV Float</option>
+          <option value="quality">Quality (13-bit)</option>
+        </select>
+        <input type="number" class="dc-index" placeholder="MMS Index" min="0" value="0" style="width: 80px;" />
+        <input type="text" class="dc-value" placeholder="Value" style="width: 80px;" />
+        <button type="button" class="dc-remove" onclick="removeDataChange(${dataChangeCount})">✕</button>
+      `;
+      dataChangesContainer.appendChild(row);
+    });
+
+    // Dataset entry management
+    addDatasetEntryBtn.addEventListener("click", () => {
+      datasetEntryCount++;
+      const row = document.createElement("div");
+      row.className = "data-change-row";
+      row.id = `dataset-entry-${datasetEntryCount}`;
+      row.innerHTML = `
+        <select class="ds-type">
+          <option value="sps">SPS (0/1)</option>
+          <option value="dps">DPS (00-11)</option>
+          <option value="mv-int">MV Int</option>
+          <option value="mv-float">MV Float</option>
+          <option value="quality">Quality (13-bit)</option>
+        </select>
+        <input type="text" class="ds-value" placeholder="Value" style="width: 100px;" />
+        <button type="button" class="dc-remove" onclick="removeDatasetEntry(${datasetEntryCount})">✕</button>
+      `;
+      datasetEntriesContainer.appendChild(row);
+    });
+
+    // Scheduled changes management
+    addScheduleChangeBtn.addEventListener("click", () => {
+      scheduleChangeCount++;
+      const row = document.createElement("div");
+      row.className = "data-change-row";
+      row.id = `schedule-change-${scheduleChangeCount}`;
+      row.innerHTML = `
+        <input type="number" class="sc-time" placeholder="Time (ms)" min="0" value="0" style="width: 110px;" />
+        <select class="sc-type">
+          <option value="sps">SPS (0/1)</option>
+          <option value="dps">DPS (00-11)</option>
+          <option value="mv-int">MV Int</option>
+          <option value="mv-float">MV Float</option>
+          <option value="quality">Quality (13-bit)</option>
+        </select>
+        <input type="number" class="sc-index" placeholder="MMS Index" min="0" value="0" style="width: 90px;" />
+        <input type="text" class="sc-value" placeholder="Value" style="width: 90px;" />
+        <button type="button" class="dc-remove" onclick="removeScheduleChange(${scheduleChangeCount})">✕</button>
+      `;
+      scheduleChangesContainer.appendChild(row);
+    });
+
+    // Initialize UI state
+    customStructureOptions.style.display = useCustomStructure.checked ? "block" : "none";
+    if (datasetEntriesContainer.children.length === 0) {
+      addDatasetEntryBtn.click();
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // DATA CHANGE MANAGEMENT FUNCTIONS
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * Removes a data change configuration row from the UI.
+     * 
+     * @description
+     * Called when user clicks the "✕" button on a data change row.
+     * Finds the row by its unique ID and removes it from the DOM.
+     * 
+     * @param {number} id - The unique identifier of the row to remove.
+     *                      Corresponds to the dataChangeCount at creation time.
+     * @returns {void}
+     * 
+     * @example
+     * // HTML: <button onclick="removeDataChange(3)">✕</button>
+     * removeDataChange(3);
+     * // Row with id="data-change-3" is removed from DOM
+     * 
+     * @example
+     * // Safe to call with non-existent ID (no-op)
+     * removeDataChange(999); // Does nothing if row doesn't exist
+     */
+    function removeDataChange(id) {
+      const row = document.getElementById(`data-change-${id}`);
+      if (row) row.remove();
+    }
+
+    /**
+     * Removes a dataset entry row from the UI.
+     * @param {number} id - Row identifier.
+     */
+    function removeDatasetEntry(id) {
+      const row = document.getElementById(`dataset-entry-${id}`);
+      if (row) row.remove();
+    }
+
+    /**
+     * Removes a schedule change row.
+     * @param {number} id - Row identifier.
+     */
+    function removeScheduleChange(id) {
+      const row = document.getElementById(`schedule-change-${id}`);
+      if (row) row.remove();
+    }
+
+    /**
+     * Collects dataset entries for building a custom GOOSE structure.
+     * @returns {DataChange[]} Array of dataset entry objects
+     */
+    function getDatasetEntries() {
+      const entries = [];
+      const rows = datasetEntriesContainer.querySelectorAll(".data-change-row");
+      rows.forEach(row => {
+        const type = row.querySelector(".ds-type").value;
+        const valueStr = row.querySelector(".ds-value").value;
+
+        let intValue = 0;
+        let floatValue = 0.0;
+
+        if (type === "mv-float") {
+          floatValue = parseFloat(valueStr) || 0.0;
+        } else if (type === "quality") {
+          intValue = parseInt(valueStr, 16) || parseInt(valueStr, 10) || 0;
+        } else {
+          intValue = parseInt(valueStr, 10) || 0;
+        }
+
+        entries.push({
+          dataType: type,
+          intValue: intValue,
+          floatValue: floatValue
+        });
+      });
+      return entries;
+    }
+
+    /**
+     * Collects scheduled changes from the UI.
+     * @returns {Object[]} Array of schedule entries
+     */
+    function getScheduleChanges() {
+      const entries = [];
+      const rows = scheduleChangesContainer.querySelectorAll(".data-change-row");
+      rows.forEach(row => {
+        const timeMs = parseInt(row.querySelector(".sc-time").value, 10) || 0;
+        const type = row.querySelector(".sc-type").value;
+        const index = parseInt(row.querySelector(".sc-index").value, 10) || 0;
+        const valueStr = row.querySelector(".sc-value").value;
+
+        let intValue = 0;
+        let floatValue = 0.0;
+
+        if (type === "mv-float") {
+          floatValue = parseFloat(valueStr) || 0.0;
+        } else if (type === "quality") {
+          intValue = parseInt(valueStr, 16) || parseInt(valueStr, 10) || 0;
+        } else {
+          intValue = parseInt(valueStr, 10) || 0;
+        }
+
+        entries.push({
+          timeMs: timeMs,
+          dataType: type,
+          mmsIndex: index,
+          intValue: intValue,
+          floatValue: floatValue
+        });
+      });
+      return entries;
+    }
+
+    /**
+     * Collects and parses all data change configurations from the UI.
+     * 
+     * @description
+     * Iterates through all data change rows, extracts the configured values,
+     * and converts them to the format expected by the Rust backend.
+     * 
+     * ## Value Parsing Rules
+     * | Data Type | Parsing Method | Notes |
+     * |-----------|---------------|-------|
+     * | SPS | parseInt(value, 10) | 0 or 1 |
+     * | DPS | parseInt(value, 10) | 0-3 |
+     * | MV-Int | parseInt(value, 10) | Any integer |
+     * | MV-Float | parseFloat(value) | Decimal number |
+     * | Quality | parseInt as hex, fallback to decimal | 0x0000 or 0 |
+     * 
+     * ## Return Structure
+     * Each object in the returned array has:
+     * - `dataType`: The type string matching CLI arguments
+     * - `mmsIndex`: Zero-based index in GOOSE AllData
+     * - `intValue`: Integer value (used for most types)
+     * - `floatValue`: Float value (used only for MV-Float)
+     * 
+     * @returns {DataChange[]} Array of data change configuration objects
+     * 
+     * @typedef {Object} DataChange
+     * @property {string} dataType - One of: "sps", "dps", "mv-int", "mv-float", "quality"
+     * @property {number} mmsIndex - Position in GOOSE AllData (0-based index)
+     * @property {number} intValue - Integer value for SPS/DPS/MV-Int/Quality types
+     * @property {number} floatValue - Float value for MV-Float type
+     * 
+     * @example
+     * // With two rows configured in UI:
+     * // Row 1: SPS at index 0 with value 1
+     * // Row 2: MV-Float at index 5 with value 123.45
+     * 
+     * const changes = getDataChanges();
+     * console.log(changes);
+     * // Output:
+     * // [
+     * //   { dataType: "sps", mmsIndex: 0, intValue: 1, floatValue: 0.0 },
+     * //   { dataType: "mv-float", mmsIndex: 5, intValue: 0, floatValue: 123.45 }
+     * // ]
+     * 
+     * @example
+     * // Quality with hex value
+     * // Row: Quality at index 2 with value "0x1FFF"
+     * const changes = getDataChanges();
+     * // [{ dataType: "quality", mmsIndex: 2, intValue: 8191, floatValue: 0.0 }]
+     */
+    function getDataChanges() {
+      const changes = [];
+      const rows = dataChangesContainer.querySelectorAll(".data-change-row");
+      rows.forEach(row => {
+        const type = row.querySelector(".dc-type").value;
+        const index = parseInt(row.querySelector(".dc-index").value, 10);
+        const valueStr = row.querySelector(".dc-value").value;
+        
+        let intValue = 0;
+        let floatValue = 0.0;
+        
+        if (type === "mv-float") {
+          floatValue = parseFloat(valueStr) || 0.0;
+        } else if (type === "quality") {
+          // Quality can be entered as hex (0x1FFF) or decimal
+          intValue = parseInt(valueStr, 16) || parseInt(valueStr, 10) || 0;
+        } else {
+          intValue = parseInt(valueStr, 10) || 0;
+        }
+        
+        changes.push({
+          dataType: type,
+          mmsIndex: index,
+          intValue: intValue,
+          floatValue: floatValue
+        });
+      });
+      return changes;
+    }
+
+    // Attach main event listeners
+    browseBtn.addEventListener("click", browse);
+    sendBtn.addEventListener("click", send);
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // MAIN APPLICATION FUNCTIONS
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * Opens a native file dialog to select a PCAP file.
+     * 
+     * @description
+     * Invokes the Tauri backend command `pick_pcap` which displays a native
+     * OS file picker dialog. The dialog is pre-filtered for PCAP files.
+     * 
+     * ## Behavior
+     * - **Success**: Updates `pcapPath`, shows filename in status area
+     * - **Cancel**: No changes to state
+     * - **Error**: Shows error message in status area
+     * 
+     * ## Backend Command
+     * ```rust
+     * #[tauri::command]
+     * async fn pick_pcap() -> Result<Option<String>, String>
+     * ```
+     * 
+     * @async
+     * @function browse
+     * @returns {Promise<void>} Resolves when file dialog is closed
+     * @throws {Error} If file picker initialization fails
+     * 
+     * @example
+     * // Typical usage - button click
+     * browseBtn.addEventListener("click", browse);
+     * 
+     * @example
+     * // After successful selection:
+     * // pcapPath = "C:\\captures\\GOOSE1.pcap"
+     * // fileStatus shows: "GOOSE1.pcap selected" (green)
+     * 
+     * @example
+     * // On error:
+     * // fileStatus shows: "Failed to select file" (red)
+     */
+    async function browse() {
+      try {
+        const path = await wsRequest("pick_pcap", null);
+        if (path) {
+          pcapPath = path;
+          const fileName = path.split(/[\\/]/).pop();
+          fileStatus.innerText = `${fileName} selected`;
+          fileStatus.className = "inline-status success";
+          sendStatus.innerText = "";
+          sendStatus.className = "inline-status";
+        }
+      } catch (e) {
+        fileStatus.innerText = "Failed to select file";
+        fileStatus.className = "inline-status error";
+      }
+    }
+
+    /**
+     * Sends GOOSE packets based on the selected mode and configuration.
+     * 
+     * @description
+     * Main transmission function that handles both operational modes.
+     * Reads all configuration from the UI and invokes the appropriate
+     * Tauri backend command.
+     * 
+     * ## Mode 1: PCAP Replay (`send_pcap` command)
+     * Replays packets from PCAP with configurable timing.
+     * 
+     * | Parameter | UI Element | Description |
+     * |-----------|------------|-------------|
+     * | useCurrentTime | `input[name="timestamp"]` | Update timestamps to now |
+     * | iterations | `#replay-count` | Number of replay cycles |
+     * | delay | `#replay-delay` | Seconds between cycles |
+     * 
+     * ## Mode 2: GOOSE Publish (`publish_goose` command)
+     * Generates IEC 61850 compliant GOOSE messages.
+     * 
+     * | Parameter | UI Element | Description |
+     * |-----------|------------|-------------|
+     * | retransTimeMs | `#retrans-time` | Base retransmission time T (ms) |
+     * | maxRetrans | `#max-retrans` | Retransmissions before maxInterval |
+     * | maxIntervalMs | `#max-interval` | Steady-state interval (ms) |
+     * | stateChanges | `#state-changes` | Number of state changes to simulate |
+     * | stateDelayS | `#state-delay` | Seconds between state changes |
+     * | dataChanges | Data change rows | Array of value modifications |
+     * 
+     * ## IEC 61850 Timing Example
+     * With T=4ms, maxRetrans=3, maxInterval=1000ms:
+     * ```
+     * t=0ms      : GOOSE (stNum=1, sqNum=0)  ← State change
+     * t=4ms      : GOOSE (stNum=1, sqNum=1)  ← T
+     * t=12ms     : GOOSE (stNum=1, sqNum=2)  ← T + 2T
+     * t=28ms     : GOOSE (stNum=1, sqNum=3)  ← T + 2T + 4T
+     * t=1028ms   : GOOSE (stNum=1, sqNum=4)  ← maxInterval
+     * t=2028ms   : GOOSE (stNum=1, sqNum=5)  ← maxInterval
+     * ...
+     * ```
+     * 
+     * @async
+     * @function send
+     * @returns {Promise<void>} Resolves when transmission completes
+     * @throws {Error} If no PCAP selected, validation fails, or transmission errors
+     * 
+     * @example
+     * // Prerequisites
+     * pcapPath = "C:\\captures\\GOOSE1.pcap";  // Must be set
+     * 
+     * // Replay mode example
+     * // Select "PCAP Replay" mode, set iterations=3, delay=1.0
+     * await send();
+     * // Result: Replays PCAP 3 times with 1 second between each
+     * 
+     * @example
+     * // Publish mode example
+     * // Select "GOOSE Publish" mode
+     * // T=4ms, maxRetrans=3, maxInterval=1000ms
+     * // State changes=2, delay=5s
+     * // Add SPS change: index=0, value=1
+     * await send();
+     * // Result: Publishes GOOSE with 2 state changes, 5s apart
+     * //         Each state change triggers T, 2T, 4T retransmission
+     * //         SPS at index 0 is set to 1 (true)
+     */
+    async function send() {
+      if (!pcapPath) {
+        sendStatus.innerText = "Please select a PCAP first";
+        sendStatus.className = "inline-status error";
+        return;
+      }
+
+      /** @type {string} Current mode: "replay" or "publish" */
+      const mode = document.querySelector('input[name="mode"]:checked')?.value || "replay";
+      
+      sendStatus.innerText = "Sending...";
+      sendStatus.className = "inline-status";
+
+      try {
+        /** @type {string} Result message from backend */
+        let result;
+
+        if (mode === "replay") {
+          // ─────────────────────────────────────────────────────
+          // PCAP REPLAY MODE
+          // Replays captured packets with configurable timing
+          // ─────────────────────────────────────────────────────
+          
+          /** @type {string} Timestamp mode: "current" or "original" */
+          const timestampMode = document.querySelector('input[name="timestamp"]:checked')?.value || "current";
+          
+          /** @type {boolean} Whether to use current system time */
+          const useCurrentTime = (timestampMode === "current");
+          
+          /** @type {number} Number of replay iterations */
+          const iterations = parseInt(document.getElementById("replay-count").value, 10);
+          
+          /** @type {number} Delay between iterations in seconds */
+          const delay = parseFloat(document.getElementById("replay-delay").value);
+
+          if (iterations < 1) {
+            sendStatus.innerText = "Replay count must be at least 1";
+            sendStatus.className = "inline-status error";
+            return;
+          }
+
+          result = await wsRequest("send_pcap", {
+            path: pcapPath,
+            useCurrentTime: useCurrentTime,
+            iterations: iterations,
+            delay: delay
+          });
+
+        } else {
+          // ─────────────────────────────────────────────────────
+          // GOOSE PUBLISH MODE (IEC 61850-8-1 Compliant)
+          // Generates GOOSE with exponential backoff retransmission
+          // ─────────────────────────────────────────────────────
+          
+          /**
+           * Base retransmission time (T) in milliseconds.
+           * First retransmission occurs at T ms after state change.
+           * @type {number}
+           * @example T=4 means first retransmission at 4ms
+           */
+          const retransTime = parseInt(document.getElementById("retrans-time").value, 10);
+          
+          /**
+           * Maximum number of retransmissions before switching to maxInterval.
+           * Controls how many doublings occur: T, 2T, 4T, ..., 2^n * T
+           * @type {number}
+           * @example maxRetrans=3 → intervals: T, 2T, 4T, then maxInterval
+           */
+          const maxRetrans = parseInt(document.getElementById("max-retrans").value, 10);
+          
+          /**
+           * Maximum interval between GOOSE messages (steady state) in ms.
+           * Once reached, this interval is maintained until next state change.
+           * @type {number}
+           * @example maxInterval=1000 → steady state at 1 message per second
+           */
+          const maxInterval = parseInt(document.getElementById("max-interval").value, 10);
+          
+          /**
+           * Number of state changes to simulate.
+           * Each state change increments stNum and resets sqNum to 0.
+           * @type {number}
+           * @example stateChanges=5 → simulates 5 events with full retransmission each
+           */
+          const stateChanges = parseInt(document.getElementById("state-changes").value, 10);
+          
+          /**
+           * Delay between consecutive state changes in seconds.
+           * Controls how long to wait after completing retransmission burst.
+           * @type {number}
+           * @example stateDelay=2.0 → 2 seconds between state change events
+           */
+          const stateDelay = parseFloat(document.getElementById("state-delay").value);
+          
+          /**
+           * Array of data modifications to apply to GOOSE AllData.
+           * Each change modifies a specific MMS index with the given value.
+           * @type {DataChange[]}
+           */
+          const dataChanges = getDataChanges();
+
+          /**
+           * Scheduled time-based changes.
+           */
+          const scheduleChanges = getScheduleChanges();
+
+          /**
+           * Custom GOOSE structure configuration (optional).
+           */
+          const gooseConfig = {
+            useCustom: useCustomStructure.checked,
+            gocbRef: document.getElementById("gocb-ref").value.trim(),
+            datSet: document.getElementById("dat-set").value.trim(),
+            goID: document.getElementById("go-id").value.trim(),
+            confRev: parseInt(document.getElementById("conf-rev").value, 10),
+            timeAllowedToLive: parseInt(document.getElementById("ttl-ms").value, 10),
+            test: document.getElementById("test-flag").checked,
+            ndsCom: document.getElementById("ndscom-flag").checked,
+            datasetEntries: getDatasetEntries()
+          };
+
+          if (gooseConfig.useCustom) {
+            if (!gooseConfig.gocbRef || !gooseConfig.datSet) {
+              sendStatus.innerText = "gocbRef and datSet are required for custom structure";
+              sendStatus.className = "inline-status error";
+              return;
+            }
+            if (gooseConfig.datasetEntries.length < 1) {
+              sendStatus.innerText = "At least one dataset entry is required";
+              sendStatus.className = "inline-status error";
+              return;
+            }
+          }
+
+          if (scheduleChanges.some(sc => sc.timeMs < 0)) {
+            sendStatus.innerText = "Scheduled time must be >= 0 ms";
+            sendStatus.className = "inline-status error";
+            return;
+          }
+
+          result = await wsRequest("publish_goose", {
+            path: pcapPath,
+            retransTimeMs: retransTime,
+            maxRetrans: maxRetrans,
+            maxIntervalMs: maxInterval,
+            stateChanges: stateChanges,
+            stateDelayS: stateDelay,
+            dataChanges: dataChanges,
+            gooseConfig: gooseConfig,
+            scheduleChanges: scheduleChanges
+          });
+        }
+
+        sendStatus.innerText = result || "Successfully sent";
+        sendStatus.className = "inline-status success";
+      } catch (e) {
+        sendStatus.innerText = "Error: " + e;
+        sendStatus.className = "inline-status error";
+      }
+    }
+  </script>
+
+</body>
+</html>
